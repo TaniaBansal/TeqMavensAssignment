@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  height: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* Concentric sonar-style rings behind the hero, matching the reference design.
+   Namespaced as "orbit-*" (NOT "ring-*") because Tailwind already generates
+   ring-1, ring-2, ring-3... utility classes for box-shadow rings — reusing
+   those names caused Tailwind's default blue ring color to bleed in. */
+.orbit-field {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orbit-field span {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html.light .orbit-field span {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.orbit-1 { width: 380px; height: 380px; }
+.orbit-2 { width: 560px; height: 560px; }
+.orbit-3 { width: 740px; height: 740px; }
+
+/* Utility to hide scrollbars on the lap timeline when it scrolls on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
